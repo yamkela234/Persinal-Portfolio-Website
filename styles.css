@@ -1,0 +1,451 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+}
+
+/* header layout */
+header {
+  position: relative;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 0 50px;
+}
+
+/* logo on the left */
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+}
+.logo span {
+  color: #fff;          /* rest of text white */
+}
+.logo::first-letter {
+  color: deeppink;          /* make only the Y pink */
+}
+
+/* nav centered horizontally */
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: deeppink;
+}
+
+/* hero section only holds image now */
+.hero {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 500px;
+  margin-top: -4%;
+}
+
+.hero img {
+  max-width: 350px; /* adjust size here */
+  height: auto;
+}
+
+
+/* hero section (portrait image) */
+.hero {
+  width: 100%;
+  height: 100vh;
+  background: #080808;
+  display: flex;
+  justify-content: flex-end; /* image on the right */
+  align-items: center;
+  padding-right: 10%;
+}
+
+.hero img {
+  max-width: 400px; /* control image size */
+  height: auto;
+  border-radius: 8px; /* optional rounded corners */
+}
+.hero-text {
+    margin-top: 2%;
+    font-size: 40px;
+    position: absolute;
+    left: 10%;
+    top: 40%;
+    transform: translateY(-50%);
+    max-width: 500px;
+}
+
+.hero-text p {
+  font-size: 20px;   /* 👈 make this smaller or bigger as you like */
+  font-weight: bold;
+  color: white;       /* optional: lighter grey for subtitle */
+  margin-bottom: 8px; /* space below the paragraph */
+}
+
+.hero-text .name{
+    color: deeppink;
+}
+
+/* Make the hero section image rounded if not already */
+.hero img {
+  max-width: 300px;
+  height: auto;
+  display: block;
+  border-radius: 20px; /* 👈 same corner radius */
+}
+
+.about {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;  /* center the row horizontally */
+  align-items: flex-start;  /* <-- shift content to top */
+  padding-top: 0;        /* optional: space from top */
+  background: #080808;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;             /* remove full height to let content flow naturally */
+}
+
+/* Left half: Image */
+.about-col-1 {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;  /* <-- align image to top */
+}
+
+.about-col-1 img {
+  width: 80%;
+  max-width: 400px;
+  border-radius: 40px;
+}
+
+/* Right half: Text */
+.about-col-2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* <-- align text to top */
+  padding-left: 40px;
+}
+
+.about-col-2 h2 {
+  padding-left: 30%;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.about-text-h2{
+    color:deeppink;
+}
+
+.about-col-2 p {
+  font-size: 15px;
+  font-weight: 200;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.tab-titles { 
+  display: flex;
+  margin: 20px 0 40px;
+  gap: 100px; /* modern and cleaner way to add space between items */
+}
+
+.tab-links {
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+}
+
+.tab-links::after { 
+  content: '';
+  width: 0;
+  height: 2px;
+  background: deeppink;
+  position:absolute;
+  left:0;
+  bottom: -8px;
+  transition: 0.5s;
+}
+.tab-links.active-link::after {
+  width: 50%;
+}
+
+/* Tab Content */
+.tab-contents {
+  display: none;
+}
+
+.tab-contents.active-tab {
+  display: block;
+}
+
+/* Tab Content */
+.tab-contents {
+  display: none;
+}
+.tab-contents.active-tab {
+  display: block;
+}
+
+.tab-contents ul {
+  list-style: none;
+  padding-left: 0;
+}
+.tab-contents ul li {
+  margin-bottom: 12px;
+}
+.tab-contents ul li span {
+  font-weight: bold;
+  color: deeppink;
+}
+
+/* Projects Section */
+.projects {
+  padding: 80px 10%;
+  background: black;
+  text-align: center;
+}
+
+.projects span {
+  color: deeppink;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: white;
+  margin-bottom: 30px;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  margin-bottom: 30px;
+}
+.filter-btn {
+  padding: 8px 20px;
+  margin: 5px;
+  border: none;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.filter-btn.active,
+.filter-btn:hover {
+  background: deeppink;
+  color: #fff;
+}
+
+/* Project Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  text-align: left;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.project-content {
+  padding: 15px;
+}
+
+.project-content h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.project-content p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+/* Tech Tags */
+.tags span {
+  display: inline-block;
+  background: deeppink;
+  font-size: 12px;
+  padding: 5px 10px;
+  margin: 3px;
+  border-radius: 12px;
+  color: white;
+}
+
+/* ===== Contact Section ===== */
+.contact {
+  padding: 80px 0;
+  background: #0d0d0d; /* dark background */
+  color: #fff;
+  text-align: center;
+}
+
+.contact .section-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: white;
+}
+.contact .section-title span {
+  color: deeppink;
+}
+
+.contact .section-subtitle {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #ccc;
+}
+
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Contact Info (Left Column) */
+.contact-info {
+  flex: 1;
+  text-align: left;
+}
+
+.contact-info p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.contact-info a {
+  color: deeppink;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+.contact-links {
+  margin-top: 15px;
+}
+
+.contact-links a {
+  margin-right: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  color: deeppink;
+  transition: color 0.3s ease;
+}
+
+.contact-links a:hover {
+  color: #fff;
+}
+
+/* Contact Form (Right Column) */
+.contact-form {
+  flex: 1;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 15px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.contact-form textarea {
+  resize: none;
+}
+
+.contact-form .btn {
+  padding: 12px 20px;
+  background: deeppink;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form .btn:hover {
+  background: #ff3399;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-info {
+    text-align: center;
+  }
+}
+
